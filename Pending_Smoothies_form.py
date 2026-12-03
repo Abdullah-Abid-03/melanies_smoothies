@@ -1,5 +1,4 @@
 # Import python packages
-import utils.session
 import streamlit as st
 #from snowflake.snowpark.context import get_active_session
 from snowflake.snowpark.functions import col, when_matched
@@ -12,7 +11,6 @@ st.write(
 )
 
 
-session = get_active_session()
 my_dataframe = session.table("smoothies.public.orders").filter(col("ORDER_FILLED")==0).collect()
 #st.dataframe(data=my_dataframe, use_container_width=True)
 if my_dataframe:
